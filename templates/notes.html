@@ -1,0 +1,61 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Study Notes</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <header>
+        <h1>My Study Notes</h1>
+        <p>Your saved learning materials</p>
+    </header>
+
+    <a href="/" class="back-button">
+        Back to Chatbot
+    </a>
+
+    {% if notes %}
+
+        {% for note in notes %}
+
+            <div class="note-card">
+
+                <h2>{{ note[1] }}</h2>
+
+                <h3>{{ note[2] }}</h3>
+
+                <p>{{ note[3] }}</p>
+
+                <small>
+                    Saved on: {{ note[4] }}
+                </small>
+
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p>No notes saved yet.</p>
+        <p>Start chatting and save your answers!</p>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>
+

@@ -1,0 +1,72 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Student Assistant</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <header>
+        <h1>AI Student Assistant</h1>
+        <p>Your personal AI-powered learning companion</p>
+
+        <a href="/notes" class="notes-button">
+            My Study Notes
+        </a>
+
+     <a href="/planner" class="notes-button">Smart Study Planner</a>
+        <a href="/progress" class="notes-button">
+    My Progress
+   </a>
+    </header>
+
+    <div class="mode-area">
+        <label for="answer-style">Choose Answer Style:</label>
+
+        <select id="answer-style">
+            <option value="simple">Simple Explanation</option>
+            <option value="detailed">Detailed Explanation</option>
+            <option value="exam">Exam Answer (10 Marks)</option>
+        </select>
+    </div>
+
+    <div class="chat-box" id="chat-box">
+
+        <div class="message bot">
+            Hello! 👋 Welcome to AI Student Assistant.
+            Ask me anything about your studies!
+        </div>
+
+    </div>
+
+    <div class="input-area">
+        <input
+            type="text"
+            id="user-input"
+            placeholder="Ask your question..."
+        >
+
+        <button onclick="sendMessage()">Send</button>
+    </div>
+
+</div>
+
+<!-- Markdown formatting -->
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+<!-- HTML sanitization -->
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>

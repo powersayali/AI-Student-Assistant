@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Study Planner</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <header>
+        <h1>Smart Study Planner</h1>
+        <p>Plan your studies, complete daily goals and stay consistent!</p>
+    </header>
+
+    <a href="/" class="back-button">Back to Chatbot</a>
+
+    <section class="planner-section">
+
+        <h2>Add a Study Task</h2>
+
+        <form action="/add-task" method="POST">
+
+            <label>Subject</label>
+            <input type="text" name="subject" placeholder="Example: Java" required>
+
+            <label>Study Task</label>
+            <input type="text" name="task" placeholder="Example: Practice arrays" required>
+
+            <label>Study Date</label>
+            <input type="date" name="study_date" required>
+
+            <button type="submit">Add Task</button>
+
+        </form>
+
+    </section>
+
+    <section class="planner-section">
+
+        <h2>My Study Tasks</h2>
+
+        {% if tasks %}
+
+            {% for task in tasks %}
+
+                <div class="note-card">
+
+                    <h3>{{ task[1] }}</h3>
+                    <p>{{ task[2] }}</p>
+                    <small>Study Date: {{ task[3] }}</small>
+
+                    {% if task[4] == 1 %}
+                        <p>Completed ✓</p>
+                    {% else %}
+                        <p>Pending</p>
+                        <form action="/complete-task/{{ task[0] }}" method="POST">
+                            <button type="submit">Mark as Completed</button>
+                        </form>
+                    {% endif %}
+
+                    <form action="/delete-task/{{ task[0] }}" method="POST">
+                        <button type="submit">Delete Task</button>
+                    </form>
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <p>No study tasks added yet. Start planning your day!</p>
+
+        {% endif %}
+
+    </section>
+
+</div>
+
+</body>
+</html>

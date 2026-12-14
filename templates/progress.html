@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Learning Progress</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <header>
+        <h1>My Learning Progress</h1>
+        <p>Track your study journey and achievements</p>
+    </header>
+
+    <a href="/" class="back-button">Back to Chatbot</a>
+
+    <section class="progress-summary">
+
+        <div class="progress-card">
+            <h2>{{ total_notes }}</h2>
+            <p>Total Notes Saved</p>
+        </div>
+
+        <div class="progress-card">
+            <h2>{{ subject_progress|length }}</h2>
+            <p>Subjects Studied</p>
+        </div>
+
+    </section>
+
+    <section class="progress-section">
+
+        <h2>Subject-wise Progress</h2>
+
+        {% if subject_progress %}
+
+            {% for subject, count in subject_progress %}
+
+                <div class="subject-card">
+
+                    <div class="subject-heading">
+                        <h3>{{ subject }}</h3>
+                        <span>{{ count }} notes saved</span>
+                    </div>
+
+      <div class="progress-bar">
+             <div class="progress-fill"
+                  data-width="{{ percentage }}">
+                     </div>
+                  </div>
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <p>No study notes available yet.</p>
+
+        {% endif %}
+
+    </section>
+
+    <section class="progress-section">
+
+        <h2>Recently Saved Notes</h2>
+
+        {% if recent_notes %}
+
+            {% for note in recent_notes %}
+
+                <div class="note-card">
+
+                    <h3>{{ note[0] }}</h3>
+                    <p>{{ note[1] }}</p>
+
+                    <small>Saved: {{ note[2] }}</small>
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <p>Save your first study note to see your activity here.</p>
+
+        {% endif %}
+
+    </section>
+
+</div>
+
+</body>
+</html>
