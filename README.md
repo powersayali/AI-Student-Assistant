@@ -99,6 +99,6 @@ The objective of this project is to develop a centralized AI-powered student lea
 
 ## 👩‍💻 Developed By
 
-Sayali Pawar
+Sayali Power
 
 B.Tech - Computer Science and Engineering
